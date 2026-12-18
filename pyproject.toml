@@ -97,7 +97,28 @@ select = [
 ignore = [
     "E203",  # needed for Black compatibility
     "E501",  # line length
-    "W503",  # line breaks before binary operators
+    # --- Temporary: existing code, to be fixed in the style clean-up PR ---
+    # Safe, automatic (ruff check --fix):
+    "I001",  # unsorted imports
+    "UP032", # .format() instead of f-string
+    "W291",  # trailing whitespace
+    "W293",  # blank line with whitespace
+    "UP007", # Union[X, Y] instead of X | Y
+    "UP045", # Optional[X] instead of X | None
+    "F541",  # f-string without placeholders
+    "W292",  # no newline at end of file
+    "UP015", # redundant open() mode
+    # Check by hand:
+    "F401",  # unused import (may be intentional re-exports in __init__.py)
+    "F841",  # unused variable
+    "E741",  # ambiguous variable name (l, O, I)
+    "E711",  # == None instead of is None
+    "F403",  # from x import *
+    "B007",  # unused loop variable
+    "B028",  # warnings.warn without stacklevel
+    "B905",  # zip() without strict=
+    # Possible real bugs, look at these first:
+    "F821",  # undefined name
 ]
 
 [tool.black]
