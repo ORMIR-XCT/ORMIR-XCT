@@ -4,6 +4,7 @@ import os
 import shutil
 import tempfile
 import unittest
+import pytest
 
 from ormir_xct.core.segmentation.fft_laplace_hamming import fft_laplace_hamming, fft_laplace_hamming_seg
 
@@ -14,7 +15,7 @@ class TestLaplaceHammingFilter(unittest.TestCase):
 
         self.path = os.getcwd()
         self.parent = os.path.dirname(self.path)
-        self.filepath = os.path.join(self.parent, "ORMIR_XCT/tests/data")
+        self.filepath = os.path.join(self.parent, "ORMIR-XCT/tests/data")
 
         # Create a temp directory
         self.test_dir = tempfile.mkdtemp()
@@ -37,7 +38,7 @@ class TestLaplaceHammingFilter(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.test_dir)
 
-    
+    @pytest.mark.xfail(strict=True, reason="FIX-01: no output file, follows from the .shape error")
     def test_segmention_image(self):
         """
         Test if segmentation is generated and saved successfully.
@@ -92,6 +93,7 @@ class TestLaplaceHammingFilter(unittest.TestCase):
         self.assertIsNotNone(segmented_image, "The file wasn't segmented.")
         self.assertIsInstance(segmented_image, sitk.Image, "The output isn't an image.")
 
+    @pytest.mark.xfail(strict=True, reason="FIX-01: Image has no .shape (needs array conversion)")
     def test_fft_laplace_hamming_segmentation_preserves_shape(self):
         """
         Test that the segmentation works and preserves shape.

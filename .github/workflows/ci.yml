@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, refactor/v2]   # every PR into these branches
+  push:
+    branches: [main, refactor/v2]   # every merge or direct push to them
+
+jobs:
+  # 1) Style check: one job is enough because the result is the same on every system.
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4           # get the repository's code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip                        # reuse downloads between runs
+      - name: Install ruff
+        run: pip install ruff
+      - name: Lint
+        run: ruff check .                   # settings come from [tool.ruff] in pyproject.toml
+
+  # 2) Tests: one job per (operating system, Python version) pair.
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false                      # let all jobs finish, even if one fails
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.11"]
+        include:                            # add one extra job: tests for Python 3.12, only on Linux to make CI faster
+          - os: ubuntu-latest
+            python-version: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0    # full history and tags, needed by setuptools-scm for the version number
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install ormir-xct with development tools  # under "run" below, first line upgrades pip, second line installs ormir-xct
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest 
+      - name: Run tests
+        run: pytest                         # settings come from [tool.pytest.ini_options]

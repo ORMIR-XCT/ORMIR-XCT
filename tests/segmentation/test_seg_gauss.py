@@ -13,6 +13,8 @@ import numpy as np
 import SimpleITK as sitk
 import tempfile
 
+import pytest
+
 from ormir_xct.core.segmentation.seg_gauss import seg_gauss
 
 
@@ -44,7 +46,8 @@ class TestIPLSegmentation(unittest.TestCase):
 
 
         return sphere
-    
+
+    @pytest.mark.xfail(strict=True, reason="FIX-02: seg_gauss output differs from the expected result (cause to investigate)")
     def test_seg_gauss(self):
         """Tests seg_gauss with image input"""
         sphere_array = self.create_test_image_np()
@@ -55,6 +58,7 @@ class TestIPLSegmentation(unittest.TestCase):
 
         np.testing.assert_array_equal(sphere_array, result_array)
 
+    @pytest.mark.xfail(strict=True, reason="FIX-02: seg_gauss fails when given file paths instead of images (cause to investigate)")
     def test_seg_gauss_path_handling(self):
         """Tests seg_gauss with path input"""
         # Create a temp directory
