@@ -18,5 +18,5 @@
 <!-- Any other information you find relevant: What this PR deliberately leaves for later, 
 What this PR deliberately leaves for later (separate PRs, FIX-xx items). Write "None" if nothing. -->
 
-## Related issues
+## Related issue
 <!-- Write "Closes #NN" if this PR completes an issue, or "Part of #NN" if it completes only part of it. -->
